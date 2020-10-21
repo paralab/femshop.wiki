@@ -1,3 +1,5 @@
+This page briefly describes the process of getting from the user input to generated code.
+
 ## Input layer
 
 The user interface, the essential DSL aspect, is based around Julia macros that accept a simple, intuitive syntax for specifying a problem. The main one is the variational form input. This is an example for Poisson's equation:
