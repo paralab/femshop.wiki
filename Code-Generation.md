@@ -57,13 +57,15 @@ The following code files will be generated. Compile using the first four. The re
 
 Compile as your would any other dendro example. Note that the last 5 files are included directly.
 NOTE: this is a work in progress and constantly changing. It may not look like this currently.
-Matlab - HOMG
-Use the language macro like so:
-@language(MATLAB, "filename", "header text")
-That is the only change needed in the user's script. For an example see:
-https://github.com/paralab/femshop/blob/Interface/interface/Julia/examples/example-poisson2d-matlab.jl
 
 ## ~~Matlab - HOMG~~ (Currently offline)
+
+Use the language macro like so:
+
+`@language(MATLAB, "filename", "header text")`
+
+That is the only change needed in the user's script. For an example see:
+https://github.com/paralab/femshop/blob/Interface/interface/Julia/examples/example-poisson2d-matlab.jl
 
 Since HOMG and FemShop are structured very similarly the generated code follows the Julia code closely. The following code files will be generated.
 * [filename].m - main matlab script. Run this to do the computation.
