@@ -34,7 +34,7 @@ DENDRO_TENSOR_AIIX_APPLY_ELEM(nrp,QT1d,imV2,out);
 
 Use the language macro like so:
 
-`@language(CPP, "filename", "header text")`
+`@generateFor(CPP, "filename", "header text")`
 
 There is also an optional way to set parameters:
 
@@ -58,22 +58,21 @@ The following code files will be generated. Compile using the first four. The re
 Compile as your would any other dendro example. Note that the last 5 files are included directly.
 NOTE: this is a work in progress and constantly changing. It may not look like this currently.
 
-## ~~Matlab - HOMG~~ (Currently offline)
+## Matlab
 
 Use the language macro like so:
 
-`@language(MATLAB, "filename", "header text")`
+`@generateFor(MATLAB, "fileName", "Header text.")`
 
 That is the only change needed in the user's script. For an example see:
 https://github.com/paralab/femshop/blob/Interface/interface/Julia/examples/example-poisson2d-matlab.jl
 
-Since HOMG and FemShop are structured very similarly the generated code follows the Julia code closely. The following code files will be generated.
+The following code files will be generated.
 * [filename].m - main matlab script. Run this to do the computation.
 * Config.m - has the solver configuration
 * Problem.m - has BCs, ICs, and other problem specific info
 * Genfunction.m - has functions for BCs, coefficients, etc.
-* Mesh.m - does homg mesh building
+* Mesh.m - Reads in mesh and reference element data from MeshData
 * Linear.m - has generated expression for the linear term (RHS)
 * Bilinear.m - same for bilinear term (LHS)
-
-It also requires the HOMG package which is in the examples in the repo.
+* MeshData - A binary file containing all of the prebuilt mesh data structures and reference element
