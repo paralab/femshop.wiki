@@ -12,4 +12,4 @@ Welcome to the femshop wiki. Use the links below to navigate. _Under constructio
 * [Cache simulation](https://github.com/paralab/femshop/wiki/Cache-Simulator) with pycachesim
 
 ## Tutorial / Examples
-_coming soon_
+See the examples here: [https://paralab.github.io/femshop/pages/examples.html](https://paralab.github.io/femshop/pages/examples.html)
