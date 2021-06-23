@@ -1,7 +1,7 @@
-Welcome to the femshop wiki. Use the links below to navigate. _Under construction_
+Welcome to the femshop wiki. Use the links below to navigate.
 
 ## Pages
-* [Configuration](https://github.com/paralab/femshop/wiki/Configuration) - Set up the solver details including dimensionality, CG/DG/HDG, basis function order and type, elemental node arrangement, etc.
+* [Configuration](https://github.com/paralab/femshop/wiki/Configuration) - Set up the solver details including dimensionality, CG/DG/FV, basis function order, elemental node arrangement, etc.
 * [Problem specification](https://github.com/paralab/femshop/wiki/Problem) - Set up the scenario with variables, boundary and initial conditions, etc. Then write the weak form of the PDE.
 * [Layers](https://github.com/paralab/femshop/wiki/Layers) - DSLs are like onions. This describes how it gets from input to code.
 * Direct solver - Basic solvers are included to directly solve problems in Julia.
