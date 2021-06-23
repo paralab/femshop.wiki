@@ -1,22 +1,22 @@
 ## Options
 
-These are the configuration options we are considering, but some of them are not yet available. Most can be set, but some have no effect or will result in error messages saying they are not yet implemented. The former are _italic_, the latter ~~strikethrough~~. See the constants page for current possible values.
+These are the configuration options we are considering, but some of them are not yet available. Most can be set, but some have no effect or will result in error messages saying they are not yet implemented. See the constants page for current possible values.
 * dimension - 1,2,3
-* _geometry - square, irregular_
+* geometry - square, irregular
 * mesh type - unstructured, uniform grid
-* solver type - CG, DG, FV, ~~HDG~~
+* solver type - CG, DG, FV
 * trial function - legendre polynomials, (no others ready)
 * test function - same as trial
 * elemental node arrangement - lobatto(LGL), gauss, uniform
 * quadrature nodes - same as above
-* _p-adaptive? - yes/no_
+* p-adaptive? - yes/no (not ready)
 * basis order - min and max for p-adaptive, min only otherwise
 * linearity? - yes/no
-* _dt-adaptive? - yes/no_
+* dt-adaptive? - yes/no (not ready)
 * time stepper - various options available
 * matrix free? - yes/no
-* _linear algebra backend - default, PETSC_
-* _output format - VTK, raw, custom_
+* linear algebra backend - default, PETSC (not ready)
+* output format - VTK, raw, custom (not ready)
 
 
 ## Interface
