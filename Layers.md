@@ -2,18 +2,18 @@ This page briefly describes the process of getting from the user input to genera
 
 ## Input layer
 
-The user interface, the essential DSL aspect, is based around Julia macros that accept a simple, intuitive syntax for specifying a problem. The main one is the variational form input. This is an example for Poisson's equation:
+The PDE input, the essential DSL aspect, is based on writing the expressions as strings with a syntax that tries to be simple and closely match the mathematical form. For FEM, this involves writing the residual weak form of the PDE. This is an example for Poisson's equation where the residual weak form would be -(grad(u), grad(v)) - (f,v) = 0
 ```
-@weakForm(u, "-dot(grad(u), grad(v)) - f*v")
+weakForm(u, "-dot(grad(u), grad(v)) - f*v")
 ```
-The first argument is the variable, previously initialized with the `@variable` macro, which is the unknown to solve for.
+The first argument is the variable, previously initialized with the `variable` function, which is the unknown to solve for.
 
-The second argument is an expression whose integral is equal to zero in the weak form of the PDE. It is a string. It can be comprised of the following.
+The second argument is a string which can be comprised of the following.
 * variable symbols
 * test symbols
 * coefficient symbols
-* parameter symbols (see page on coefficents and parameters)
-* symbolic operators (ex. `dot` and `grad`)
+* parameter symbols (see page on coefficients and parameters)
+* named operators (ex. `dot` and `grad`)
 * `+ - * ./ .^`
 
 ## Symbolic layer
@@ -27,9 +27,9 @@ Operator symbols are replaced by symbolic operator handles that are functions op
 
 ```dot(grad(u), grad(v)) -> sym_dot_op(sym_grad_op([_u_1]), sym_grad_op([_v_1]))```
 
-The expression is evaluated. Note that it is a Julia expression of SymEngine objects at this point.  The result of evaluation is a SymEngine expression. This applies the sym_operators to the objects.
+The expression is evaluated. Note that it is a Julia expression of SymEngine objects at this point.  The result of evaluation is an array of SymEngine expressions. This applies the sym_operators to the objects.
 
-```dot(grad(u), grad(v)) -> D1__u_1*D1_v_1 + D2__u_1*D2_v_1 + D3__u_1*D3_v_1```
+```dot(grad(u), grad(v)) -> [D1__u_1*D1_v_1 + D2__u_1*D2_v_1 + D3__u_1*D3_v_1]```
 
 The expression is expanded and terms are separated. Each term is then analyzed to determine LHS or RHS(basically, unknown vs. known). The result is two arrays of terms.
 ```
