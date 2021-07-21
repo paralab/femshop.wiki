@@ -37,31 +37,29 @@ LHS = [-D1__u_1*D1_v_1, -D2__u_1*D2_v_1, -D3__u_1*D3_v_1]
 RHS = [_f_1*v_1]
 ```
 
+The final symbolic form takes those terms(SymEngine objects) and turns them into structs containing the computational graph(note that the terms can be very complex expressions, unlike the simple example here) and a list of "entities". These entities hold information about the thing they represent(variable/coefficient/test symbols etc.), the vector component index, what derivatives need to be applied, and any other flags such as which side of a DG face, etc. They will look similar to above, but they can also be translated into Latex strings for easier inspection.
+
 ## Code layer
 
 The symbolic term arrays are translated into code depending on solver type and code generation settings. As an example, the direct Julia CG code would go like this:
 
 A term is split into factors. The factors are divided into test/trial/coefficient parts. Using the above example, 
 
-`D1__u_1` -> trial, `D1__v_1` -> test, `_f_1` -> coefficient
-
-Each factor is split into symbol/indices/modifiers components. Modifiers typically represent derivatives.
-
-`D1__u_1` -> symbol=`u`, indices=`[1]`, modifiers=`[D1]`
+`Dx(u_1)` -> trial, `Dx(v_1)` -> test, `f_1` -> coefficient
 
 The code is built by translating each factor in an specific order to build an expression to be evaluated in an elemental assembly loop.
 
-`D1__v_1` -> `TRQ1` (transpose of the derivative quadrature matrix)
+`Dx(v_1)` -> `coef_D1_v_1 = TRQ1` (transpose of the derivative quadrature matrix)
 
-`D1__u_1` -> `RQ1` (derivative quadrature matrix)
+`Dx(u_1)` -> `coef_D1_u_1 = RQ1` (derivative quadrature matrix)
 
-`_f_1` -> `coef_1_1` (an array of coefficient values at this element's nodes)
+`f_1` -> `coef_f_1` (an array of coefficient values at this element's nodes)
 
-The resulting generated code includes things like specifying/computing `RQ1`, `coef_1_1` etc. and finally computing something like:
+The resulting generated code includes things like specifying/computing `RQ1`, `coef_f_1` etc. and finally computing something like:
 
-`-(TRQ1 * diagm(wgdetj) * RQ1)` for one of the bilinear(matrix) terms
+`coef_D1_v_1 * diagm(wdetj) * -coef_D1_u_1` for one of the bilinear(matrix) terms
 
-`(refel.Q)' * (wgdetj .* (refel.Q * coef_0_1))` for the linear(vector) term
+`coef__v_1 * (wdetj .* coef__f_1)` for the linear(vector) term
 
-The code is in the form of a Julia expression which is then placed in a generated function that can be evaluated by the solver during assembly.
+The code(above expressions plus everything else to tie it together) is in the form of a string which is then parsed into a Julia Expr and placed in a generated function that can be evaluated by the solver during assembly.
 For Dendro code gen the steps will be similar, but the resulting code will look very different and it will be a string that is inserted in the generated C++ code.
